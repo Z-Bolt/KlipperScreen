@@ -79,6 +79,7 @@ class KlipperScreen(Gtk.Window):
     prompt = None
     tempstore_timeout = None
     check_dpms_timeout = None
+    service_restart_timeout = None
 
     def __init__(self, args):
         self.server_info = None
@@ -175,6 +176,7 @@ class KlipperScreen(Gtk.Window):
             return
         self.base_panel.activate()
         self.set_screenblanking_timeout(self._config.get_main_config().get('screen_blanking'))
+        self.schedule_service_restart()
         self.lock_screen = LockScreen(self)
         self.log_notification("KlipperScreen Started", 1)
         self.initial_connection()
@@ -576,6 +578,35 @@ class KlipperScreen(Gtk.Window):
         os.execv(sys.executable, ['python'] + sys.argv)
         # noinspection PyUnreachableCode
         self._ws.send_method("machine.services.restart", {"service": "KlipperScreen"})  # Fallback
+
+    def schedule_service_restart(self, *args):
+        if self.service_restart_timeout is not None:
+            GLib.source_remove(self.service_restart_timeout)
+            self.service_restart_timeout = None
+        raw = str(self._config.get_main_config().get("restart_interval", "43200")).strip().lower()
+        if raw in ("off", "0", "false", "none", ""):
+            logging.info("Periodic KlipperScreen restart is off")
+            return
+        try:
+            seconds = int(float(raw))
+        except (TypeError, ValueError):
+            logging.error(f"Invalid restart_interval: {raw}")
+            return
+        if seconds < 3600:
+            logging.warning(f"restart_interval {seconds}s is too short, using 3600s")
+            seconds = 3600
+        logging.info(f"Periodic KlipperScreen restart in {seconds // 3600} h")
+        self.service_restart_timeout = GLib.timeout_add_seconds(seconds, self._periodic_service_restart)
+
+    def _periodic_service_restart(self):
+        self.service_restart_timeout = None
+        if self.updating or self.dialogs:
+            logging.info("Postponing periodic KlipperScreen restart")
+            self.service_restart_timeout = GLib.timeout_add_seconds(300, self._periodic_service_restart)
+            return False
+        logging.info("Periodic KlipperScreen restart")
+        self.restart_ks_service()
+        return False
 
     def restart_ks_service(self, *args):
         logging.info("Restarting KlipperScreen service")

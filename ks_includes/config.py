@@ -168,7 +168,7 @@ class KlipperScreenConfig:
                 strs = (
                     'default_printer', 'language', 'print_sort_dir', 'theme', 'screen_blanking_printing', 'font_size',
                     'print_estimate_method', 'screen_blanking', "screen_on_devices", "screen_off_devices", 'print_view',
-                    "lock_password", 'ap_ssid', 'ap_password'
+                    "lock_password", 'ap_ssid', 'ap_password', 'restart_interval'
                 )
                 # Note: ap_mode_enabled is handled as bool but not in configurable_options
                 numbers = (
@@ -277,6 +277,15 @@ class KlipperScreenConfig:
                 "value": "3600", "callback": screen.set_screenblanking_printing_timeout, "options": [
                     {"name": _("Never"), "value": "off"}]
             }},
+            {"restart_interval": {
+                "section": "main", "name": _("Restart Interval"), "type": "dropdown",
+                "tooltip": _("Restarts the screen to free memory. Printing is not interrupted."),
+                "value": "43200", "callback": screen.schedule_service_restart, "options": [
+                    {"name": _("Never"), "value": "off"},
+                    {"name": "6 " + ngettext("hour", "hours", 6), "value": "21600"},
+                    {"name": "12 " + ngettext("hour", "hours", 12) + " " + _("(default)"), "value": "43200"},
+                    {"name": "24 " + ngettext("hour", "hours", 24), "value": "86400"},
+                ]}},
             {"24htime": {"section": "main", "name": _("24 Hour Time"), "type": "binary",
                          "tooltip": _("Disable for 12hs with am / pm"),
                          "value": "True"}},

@@ -797,6 +797,12 @@ msgstr "Экран DPMS"
 msgid "Screen Power Off Time"
 msgstr "Время выключения экрана"
 
+msgid "Restart Interval"
+msgstr "Интервал перезапуска"
+
+msgid "Restarts the screen to free memory. Printing is not interrupted."
+msgstr "Перезапускает экран, чтобы освободить память. Печать не прерывается."
+
 msgid "Screws Adjust"
 msgstr "Настроить винты"
 
