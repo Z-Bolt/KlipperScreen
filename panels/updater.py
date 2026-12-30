@@ -26,7 +26,7 @@ class Panel(ScreenPanel):
             ),
             "refresh": self._gtk.Button(
                 image_name="arrow-down",
-                label=_("Refresh"),
+                label=_("Check for updates"),
                 style="color3",
                 scale=self.bts,
                 position=Gtk.PositionType.LEFT,

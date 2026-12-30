@@ -150,6 +150,9 @@ msgstr ""
 msgid "Check ADXL Wiring"
 msgstr ""
 
+msgid "Check for updates"
+msgstr ""
+
 msgid "Checking for updates, please wait..."
 msgstr ""
 
@@ -722,9 +725,6 @@ msgid "Recover Soft"
 msgstr ""
 
 msgid "Reference"
-msgstr ""
-
-msgid "Refresh"
 msgstr ""
 
 msgid "Remove network"

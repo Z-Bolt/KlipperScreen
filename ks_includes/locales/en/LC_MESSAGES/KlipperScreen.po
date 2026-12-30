@@ -145,6 +145,9 @@ msgstr ""
 msgid "Check ADXL Wiring"
 msgstr ""
 
+msgid "Check for updates"
+msgstr ""
+
 msgid "Checking for updates, please wait..."
 msgstr ""
 
@@ -721,9 +724,6 @@ msgid "Reset %s offset to 0?"
 msgstr ""
 
 msgid "Reference"
-msgstr ""
-
-msgid "Refresh"
 msgstr ""
 
 msgid "Remove network"

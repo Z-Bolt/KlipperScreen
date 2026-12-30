@@ -150,6 +150,9 @@ msgstr "Канал"
 msgid "Check ADXL Wiring"
 msgstr "Проверьте подключение ADXL"
 
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
 msgid "Checking for updates, please wait..."
 msgstr "Проверка обновлений, подождите..."
 
@@ -735,9 +738,6 @@ msgstr "Мягкое восстановление"
 
 msgid "Reference"
 msgstr "Ссылка"
-
-msgid "Refresh"
-msgstr "Обновить"
 
 msgid "Remove network"
 msgstr "Удалить сеть"
